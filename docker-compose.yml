@@ -1,0 +1,41 @@
+name: flowengine
+
+services:
+  flowengine-api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: flowengine_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      PORT: 4022
+    ports:
+      - "127.0.0.1:4022:4022"
+    deploy:
+      resources:
+        limits:
+          memory: 180M
+    networks:
+      - portfolio_net
+
+  flowengine-web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: flowengine_web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3022:80"
+    depends_on:
+      - flowengine-api
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+    networks:
+      - portfolio_net
+
+networks:
+  portfolio_net:
+    external: true
