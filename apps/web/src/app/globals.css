@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #111214;
+  color: #f4f4f5;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.react-flow__node {
+  border-radius: 10px;
+}
+
+.react-flow__controls button {
+  background: #181a1f !important;
+  color: #e4e4e7 !important;
+  border-color: #2c303a !important;
+}
